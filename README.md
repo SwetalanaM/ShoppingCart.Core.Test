@@ -1,72 +1,123 @@
 
-# Shopping Cart – Test-Driven Development (TDD)
+# Shopping Cart Engine | C# | TDD | Design Patterns
 
 ![C#](https://img.shields.io/badge/Language-C%23-blue)
 ![.NET](https://img.shields.io/badge/.NET-6.0-purple)
-![TDD](https://img.shields.io/badge/Approach-TDD-green)
+![xUnit](https://img.shields.io/badge/Testing-xUnit-green)
+![TDD](https://img.shields.io/badge/Approach-TDD-orange)
 
-## Project Overview
+## Overview
 
-A C# shopping cart application developed using Test-Driven
-Development (TDD), demonstrating business logic implementation,
-automated unit testing and separation of concerns.
+A C# shopping cart business logic engine developed using
+Test-Driven Development (TDD), demonstrating object-oriented
+design, extensible promotional rules, automated unit testing
+and separation of concerns.
 
-The application focuses on calculating shopping cart bills
-with and without promotional offers.
+The project implements shopping basket management, promotional
+discount processing and bill generation.
 
-## Key Features
+## Features
 
-- Shopping cart billing calculations
-- Buy Two, Get One Free promotional offer
-- Bill calculation without promotional offers
-- Automated unit testing
-- Separation of business logic and test code
+- Add and remove products from a shopping basket
+- Manage product quantities
+- Calculate shopping basket subtotals
+- Apply Buy Two, Get One Free promotions
+- Support mix-and-match promotional offers
+- Identify eligible products for discounts
+- Calculate discounts using the lowest eligible product price
+- Process multiple promotional handlers
+- Generate final bills after applying discounts
 
-## Technologies Used
+## Technologies
 
 - C#
 - .NET 6
-- Visual Studio 2022
-- Unit Testing
-- Test-Driven Development (TDD)
+- xUnit
+- Moq
+- Coverlet
+- LINQ
 - Git and GitHub
 
-## Development Approach
+## Architecture and Design Patterns
 
-This project follows the Test-Driven Development methodology:
+The solution separates domain models, business logic,
+promotional offer processing and automated tests.
 
-1. Red – Write a failing test for a business requirement.
-2. Green – Implement the code required to pass the test.
-3. Refactor – Improve code quality while ensuring tests pass.
+### Chain of Responsibility Pattern
 
-The objective is to develop reliable, testable and maintainable
-business logic.
+Promotional offers are implemented using the Chain of
+Responsibility design pattern.
+
+The abstract OfferHandler class defines the common contract
+for promotional handlers and allows handlers to be chained
+together.
+
+BuyTwoGetOneFreeOfferHandler implements a specific
+promotional rule, while OfferHandlerProcess coordinates
+the execution of registered handlers.
+
+This design provides a foundation for introducing additional
+promotional rules without modifying the existing billing logic.
+
+### Design Principles
+
+- Separation of concerns
+- Interface-based programming
+- Encapsulation
+- Abstraction and inheritance
+- Single Responsibility Principle
+- Open/Closed Principle
 
 ## Project Structure
 
 ```text
 ShoppingCart.Core.Test/
 ├── ShoppingCart.Core/
-│   └── Shopping cart business logic
+│   ├── Domain/
+│   │   ├── Product.cs
+│   │   ├── OfferItem.cs
+│   │   ├── BillDiscount.cs
+│   │   └── ShoppingBill.cs
+│   └── Processor/
+│       ├── IShoppingBasket.cs
+│       ├── ShoppingBasket.cs
+│       ├── Bill/
+│       └── Offer/
 ├── ShoppingCart.Core.Test/
-│   └── Automated unit tests
+│   ├── BillTest/
+│   ├── OfferTest/
+│   └── ShoppingCartTest/
 ├── ShoppingCart.Core.Test.sln
 └── README.md
 ```
 
-## Test Scenarios
+## Automated Testing
+
+The solution contains 19 xUnit test methods covering
+shopping basket operations, promotional offer processing
+and bill generation.
+
+Tests follow the Arrange, Act, Assert approach.
+
+### Test Scenarios
 
 | Scenario | Expected Behaviour |
-|----------|-------------------|
-| Billing without an offer | Calculate the standard bill |
-| Buy Two, Get One Free | Apply the promotional discount |
+|---|---|
+| Empty basket | Generate a zero-value bill |
+| Add different products | Maintain separate basket entries |
+| Add identical products | Increase product quantity |
+| Billing without offers | Calculate standard bill |
+| Three eligible items | Apply one promotional discount |
+| Two eligible items | Do not apply a discount |
+| Mixed eligible products | Apply the lowest eligible price |
+| Ineligible products | Exclude from promotional calculation |
+| Multiple offer handlers | Process registered handlers |
 
 ## Getting Started
 
 ### Prerequisites
 
-- .NET 6 SDK or a compatible development environment
-- Visual Studio or Visual Studio Code
+- .NET 6 SDK
 - Git
 
 ### Clone the Repository
@@ -76,32 +127,28 @@ git clone https://github.com/SwetalanaM/ShoppingCart.Core.Test.git
 cd ShoppingCart.Core.Test
 ```
 
-### Restore Dependencies
+### Build and Run Tests
 
 ```bash
 dotnet restore
-```
-
-### Build the Solution
-
-```bash
 dotnet build
-```
-
-### Run Unit Tests
-
-```bash
 dotnet test
 ```
 
-## Skills Demonstrated
+### Collect Code Coverage
 
-- Object-oriented programming
-- Test-driven development
-- Business rule implementation
-- Automated unit testing
-- Separation of concerns
-- Maintainable code development
+```bash
+dotnet test --collect:"XPlat Code Coverage"
+```
+
+## Future Enhancements
+
+- Upgrade to a supported .NET LTS version
+- Improve input validation
+- Use decimal for monetary calculations
+- Extend edge-case test coverage
+- Add additional promotional rules
+- Configure GitHub Actions for continuous integration
 
 ## About the Author
 
@@ -110,12 +157,8 @@ Swetalana Mohanty
 Senior Full-Stack Software Engineer with 16 years of
 professional software development experience.
 
-Technical expertise:
-
-- C# and ASP.NET Core
-- Angular and TypeScript
-- SQL Server
-- REST API development
-- Enterprise application development
+Technical expertise includes C#, ASP.NET Core, Angular,
+TypeScript, SQL Server, REST APIs and enterprise
+application development.
 
 GitHub: https://github.com/SwetalanaM
